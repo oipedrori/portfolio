@@ -1625,23 +1625,10 @@ main {
 .apps-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 .apps-stage { width: 100%; max-width: 380px; justify-self: center; }
 .apps-switch {
-    display: flex;
     width: fit-content;
     margin: 0 auto 1rem;
-    padding: 4px;
-    border-radius: 2rem;
-    background: var(--btn-secondary-bg);
 }
-.apps-switch button {
-    padding: .65rem 1.4rem;
-    border: 0;
-    border-radius: inherit;
-    background: transparent;
-    color: var(--text-color);
-    cursor: pointer;
-    font: inherit;
-}
-.apps-switch button[aria-pressed="true"] { background: var(--color-primary); color: white; }
+.apps-switch img { border-radius: 4px; }
 #app-preview {
     display: block;
     width: 100%;

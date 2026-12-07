@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------------------------------------------------- */
     /* 6. Showcase Interativo (Projeto 2)                   */
     /* ---------------------------------------------------- */
-    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabBtns = document.querySelectorAll('.tab-btn[data-campaign]');
     const deviceBtns = document.querySelectorAll('.device-btn');
     const browserWindow = document.getElementById('browserWindow');
     const mockupUrl = document.getElementById('mockupUrl');
@@ -495,13 +495,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const appPreview = document.querySelector('#app-preview');
 const appButtons = document.querySelectorAll('.apps-switch button');
-const appUrls = { Verboo: 'https://verboo.pedrori.com/', Tunoo: 'https://tunoo.pedrori.com/' };
+const appUrls = { Verboo: 'https://verboo-git-portfolio-demo-pedros-projects-115d680e.vercel.app/?demo=portfolio', Tunoo: 'https://tunoo.pedrori.com/' };
 
 for (const button of appButtons) {
     button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;
         const app = button.dataset.app;
         for (const choice of appButtons) {
+            choice.classList.toggle('active', choice === button);
             choice.setAttribute('aria-pressed', String(choice === button));
         }
         appPreview.title = 'Experimentar ' + app;
