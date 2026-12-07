@@ -1618,7 +1618,7 @@ main {
 .apps-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
-    align-items: center;
+    align-items: start;
     gap: clamp(2rem, 7vw, 7rem);
 }
 .apps-layout .project-description { margin-bottom: 1.5rem; }
