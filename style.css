@@ -1645,7 +1645,7 @@ main {
 #app-preview {
     display: block;
     width: 100%;
-    aspect-ratio: 9 / 14;
+    aspect-ratio: 15 / 28;
     border: 1px solid var(--border-color);
     border-radius: 16px;
     background: white;
