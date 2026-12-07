@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/staging",
+      "destination": "https://pedrori-staging.vercel.app/",
+      "permanent": false
+    }
+  ]
+}
