@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---------------------------------------------------- */
-    /* 7. Section Navigation Cues (Bottom 30%)              */
+    /* 7. Section Navigation Cues (Bottom 15%)              */
     /* ---------------------------------------------------- */
     // Juntar o Hero e as seções de projetos em uma NodeList ou Array
     const navSections = [document.getElementById('hero'), ...document.querySelectorAll('.projeto')];
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = e.clientY - rect.top;
             const height = rect.height;
 
-            const isBottomMargin = y > height * 0.7;
+            const isBottomMargin = y > height * 0.85;
 
             let navHover = '';
 
