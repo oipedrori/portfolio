@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------------------------------------------------- */
     /* 6. Showcase Interativo (Projeto 2)                   */
     /* ---------------------------------------------------- */
-    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabBtns = document.querySelectorAll('.tab-btn[data-campaign]');
     const deviceBtns = document.querySelectorAll('.device-btn');
     const browserWindow = document.getElementById('browserWindow');
     const mockupUrl = document.getElementById('mockupUrl');
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---------------------------------------------------- */
-    /* 7. Section Navigation Cues (Bottom 30%)              */
+    /* 7. Section Navigation Cues (Bottom 15%)              */
     /* ---------------------------------------------------- */
     // Juntar o Hero e as seções de projetos em uma NodeList ou Array
     const navSections = [document.getElementById('hero'), ...document.querySelectorAll('.projeto')];
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = e.clientY - rect.top;
             const height = rect.height;
 
-            const isBottomMargin = y > height * 0.7;
+            const isBottomMargin = y > height * 0.85;
 
             let navHover = '';
 
@@ -492,3 +492,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+const appPreview = document.querySelector('#app-preview');
+const appButtons = document.querySelectorAll('.apps-switch button');
+const appUrls = { Verboo: 'https://verboo-git-portfolio-demo-pedros-projects-115d680e.vercel.app/?demo=portfolio', Tunoo: 'https://tunoo.pedrori.com/' };
+
+for (const button of appButtons) {
+    button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const app = button.dataset.app;
+        for (const choice of appButtons) {
+            choice.classList.toggle('active', choice === button);
+            choice.setAttribute('aria-pressed', String(choice === button));
+        }
+        appPreview.title = 'Experimentar ' + app;
+        appPreview.src = appUrls[app];
+    });
+}
