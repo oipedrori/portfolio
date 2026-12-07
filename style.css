@@ -511,20 +511,24 @@ main {
     background-color: var(--card-bg);
 }
 
-#projeto-1 {
+#apps {
     z-index: 2;
 }
 
-#projeto-2 {
+#projeto-1 {
     z-index: 3;
 }
 
-#projeto-3 {
+#projeto-2 {
     z-index: 4;
 }
 
-#projeto-4 {
+#projeto-3 {
     z-index: 5;
+}
+
+#projeto-4 {
+    z-index: 6;
     margin-bottom: 0;
 }
 
@@ -1610,4 +1614,42 @@ main {
 
 .wf-button.center-btn {
     margin: 1.5rem auto 0;
+}
+.apps-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 7rem);
+}
+.apps-layout .project-description { margin-bottom: 1.5rem; }
+.apps-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.apps-stage { width: 100%; max-width: 380px; justify-self: center; }
+.apps-switch {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 1rem;
+    padding: 4px;
+    border-radius: 2rem;
+    background: var(--btn-secondary-bg);
+}
+.apps-switch button {
+    padding: .65rem 1.4rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+}
+.apps-switch button[aria-pressed="true"] { background: var(--color-primary); color: white; }
+#app-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: white;
+}
+@media (max-width: 760px) {
+    .apps-layout { grid-template-columns: minmax(0, 1fr); }
 }

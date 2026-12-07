@@ -492,3 +492,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+const appPreview = document.querySelector('#app-preview');
+const appButtons = document.querySelectorAll('.apps-switch button');
+const appUrls = { Verboo: 'https://verboo.pedrori.com/', Tunoo: 'https://tunoo.pedrori.com/' };
+
+for (const button of appButtons) {
+    button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const app = button.dataset.app;
+        for (const choice of appButtons) {
+            choice.setAttribute('aria-pressed', String(choice === button));
+        }
+        appPreview.title = 'Experimentar ' + app;
+        appPreview.src = appUrls[app];
+    });
+}
