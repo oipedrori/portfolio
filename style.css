@@ -516,11 +516,11 @@ main {
 }
 
 #projeto-1 {
-    z-index: 3;
+    z-index: 4;
 }
 
 #projeto-2 {
-    z-index: 4;
+    z-index: 3;
 }
 
 #projeto-3 {
@@ -1639,4 +1639,22 @@ main {
 }
 @media (max-width: 760px) {
     .apps-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.projeto .section-label:has(.project-tag) {
+    flex-wrap: wrap;
+}
+.project-tag {
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: #eaf0ff;
+    color: #344da6;
+    font-size: .75rem;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+}
+[data-theme="dark"] .project-tag {
+    background: #233055;
+    color: #c5d2ff;
 }
