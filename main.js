@@ -6,9 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const sunIcon = document.querySelector('.sun-icon');
     const moonIcon = document.querySelector('.moon-icon');
 
-    // Check saved theme or system preference
-    const savedTheme = localStorage.getItem('theme');
+    // On mobile (same breakpoint as the compact navbar in style.css) there is
+    // no theme toggle in the menu: the theme always follows the system,
+    // even if a manual choice was saved before. On desktop the saved manual
+    // choice keeps winning, as before.
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const mobileViewport = window.matchMedia('(max-width: 640px)');
 
     // Function to apply theme
     function applyTheme(theme) {
@@ -22,22 +25,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Initial load
-    if (savedTheme) {
-        applyTheme(savedTheme);
-    } else {
-        applyTheme(systemPrefersDark.matches ? 'dark' : 'light');
+    function resolveTheme() {
+        if (mobileViewport.matches) {
+            return systemPrefersDark.matches ? 'dark' : 'light';
+        }
+        return localStorage.getItem('theme')
+            || (systemPrefersDark.matches ? 'dark' : 'light');
     }
 
-    // Listen to system changes dynamically
+    // Initial load
+    applyTheme(resolveTheme());
+
+    // Listen to system changes dynamically. On mobile the system always
+    // wins; on desktop only while there is no manual choice saved.
     systemPrefersDark.addEventListener('change', (e) => {
-        if (!localStorage.getItem('theme')) {
+        if (mobileViewport.matches || !localStorage.getItem('theme')) {
             applyTheme(e.matches ? 'dark' : 'light');
         }
     });
 
-    // Toggle theme on click
+    // Crossing the mobile breakpoint re-resolves: entering mobile follows
+    // the system, returning to desktop restores the saved manual choice.
+    mobileViewport.addEventListener('change', () => {
+        applyTheme(resolveTheme());
+    });
+
+    // Toggle theme on click (desktop only; the button is hidden on mobile)
     themeToggleBtn.addEventListener('click', () => {
+        if (mobileViewport.matches) return;
         const currentTheme = document.documentElement.getAttribute('data-theme');
         const newTheme = currentTheme === 'light' ? 'dark' : 'light';
 

@@ -1730,7 +1730,10 @@ main {
 /* Mobile navbar breathing room. This block sits at the end of the file so it
    wins over the hero's max-width:768px navbar rules above. The container gap
    keeps the logo from touching the language button, and nav-links keeps a
-   consistent gap between language, theme and the action buttons. */
+   consistent gap between language and the action buttons. On mobile the
+   theme toggle leaves the menu (language gets the space) and the theme
+   follows the system instead; see resolveTheme() in main.js. The desktop
+   toggle is untouched. */
 @media (max-width: 640px) {
     .nav-container {
         padding: 0 20px;
@@ -1758,14 +1761,14 @@ main {
     }
 
     .nav-links .theme-toggle {
-        padding: 8px;
-        flex-shrink: 0;
+        display: none;
     }
 }
 
-/* Below 540px "Ver projetos"/"View projects" no longer fits with breathing
-   room, so it leaves the navbar (it remains in the hero right below),
-   keeping logo + language + theme + contact comfortable on one line. */
+/* Below 540px "Ver projetos"/"View projects" still does not fit with
+   breathing room even without the theme toggle (logo + language + projects
+   + contact needs roughly 450px), so it leaves the navbar (it remains in
+   the hero right below), keeping logo + language + contact comfortable. */
 @media (max-width: 540px) {
     .nav-links a[href="#apps"] {
         display: none;
@@ -1793,9 +1796,5 @@ main {
 
     .nav-links .lang-toggle {
         padding: 7px 10px;
-    }
-
-    .nav-links .theme-toggle {
-        padding: 6px;
     }
 }
