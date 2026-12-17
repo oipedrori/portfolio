@@ -1727,10 +1727,75 @@ main {
     color: #c5d2ff;
 }
 
-/* Very small screens: keep logo + language + theme + contact on one line.
-   "View projects" remains available in the hero right below. */
-@media (max-width: 380px) {
+/* Mobile navbar breathing room. This block sits at the end of the file so it
+   wins over the hero's max-width:768px navbar rules above. The container gap
+   keeps the logo from touching the language button, and nav-links keeps a
+   consistent gap between language, theme and the action buttons. */
+@media (max-width: 640px) {
+    .nav-container {
+        padding: 0 20px;
+        gap: 16px;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .nav-links .btn {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .nav-links .lang-toggle {
+        padding: 8px 12px;
+    }
+
+    .nav-links .theme-toggle {
+        padding: 8px;
+        flex-shrink: 0;
+    }
+}
+
+/* Below 540px "Ver projetos"/"View projects" no longer fits with breathing
+   room, so it leaves the navbar (it remains in the hero right below),
+   keeping logo + language + theme + contact comfortable on one line. */
+@media (max-width: 540px) {
     .nav-links a[href="#apps"] {
         display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .nav-container {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links .btn {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .nav-links .lang-toggle {
+        padding: 7px 10px;
+    }
+
+    .nav-links .theme-toggle {
+        padding: 6px;
     }
 }
