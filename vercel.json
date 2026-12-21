@@ -5,5 +5,15 @@
       "destination": "https://pedrori-staging.vercel.app/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/index.html"
+    }
   ]
 }
